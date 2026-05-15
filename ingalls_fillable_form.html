@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingalls Shipbuilding – Supplier Information Form (Ocean Breeze AC, LLC)</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  background: #e8e8e8;
+  color: #111;
+}
+
+/* ── Header ── */
+#header {
+  background: #003865;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#header-title {
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 0.03em;
+}
+#header-diamond { color: #6cb4e4; font-size: 18px; }
+
+/* ── Page ── */
+#page {
+  max-width: 900px;
+  margin: 18px auto 40px;
+  background: #fff;
+  border: 1px solid #bbb;
+  padding: 16px 20px 28px;
+}
+
+/* ── Legend ── */
+.legend {
+  display: flex; gap: 20px; align-items: center;
+  background: #f5f5f5; border: 1px solid #ddd;
+  padding: 7px 10px; margin-bottom: 14px; font-size: 11px;
+  flex-wrap: wrap;
+}
+.leg-swatch { display: inline-block; width: 14px; height: 14px; border: 1px solid #aaa; vertical-align: middle; margin-right: 4px; }
+.leg-pre  { background: #d6e8f8; }
+.leg-open { background: #fff; }
+
+/* ── Section Headers ── */
+h2.sh {
+  background: #003865;
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: 4px 9px;
+  margin: 16px 0 8px;
+}
+
+/* ── Field Grid ── */
+.row { display: flex; gap: 8px; margin-bottom: 7px; flex-wrap: wrap; align-items: flex-end; }
+.f   { display: flex; flex-direction: column; flex: 1; min-width: 120px; }
+.f.w2 { flex: 2; }
+.f.w3 { flex: 3; }
+.f.full { flex: 1 1 100%; }
+
+/* ── Labels ── */
+label.fl {
+  font-size: 9.5px;
+  font-weight: bold;
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 2px;
+  display: block;
+}
+.req { color: #c00; }
+.note { font-size: 9px; color: #666; margin-top: 1px; font-style: italic; }
+
+/* ── Inputs: pre-filled (read-only) ── */
+.inp-pre {
+  width: 100%;
+  border: 1px solid #7ab0d8;
+  background: #d6e8f8;
+  color: #111;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  padding: 3px 5px;
+  height: 24px;
+  cursor: default;
+}
+textarea.inp-pre {
+  height: auto; min-height: 52px;
+  resize: none; line-height: 1.45;
+  padding: 4px 5px;
+}
+
+/* ── Inputs: blank (fillable) ── */
+.inp {
+  width: 100%;
+  border: 1px solid #aaa;
+  background: #fff;
+  color: #111;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  padding: 3px 5px;
+  height: 24px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.inp:focus {
+  border-color: #003865;
+  box-shadow: 0 0 0 2px rgba(0,56,101,0.18);
+}
+textarea.inp {
+  height: auto; min-height: 52px;
+  resize: vertical; line-height: 1.45;
+  padding: 4px 5px;
+}
+select.inp {
+  height: 24px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23555'/%3E%3C/svg%3E") no-repeat right 6px center;
+  background-size: 8px;
+  appearance: none;
+  cursor: pointer;
+}
+
+/* ── Radio / Checkbox groups ── */
+.rg, .cg { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 3px; }
+.rg.col, .cg.col { flex-direction: column; gap: 3px; }
+
+.opt {
+  display: flex; align-items: center; gap: 4px;
+  font-size: 11px; cursor: pointer; line-height: 1.3;
+}
+.opt input[type=radio],
+.opt input[type=checkbox] {
+  accent-color: #003865;
+  width: 12px; height: 12px; flex-shrink: 0; cursor: pointer;
+}
+/* Pre-filled radios/checkboxes — pointer-events off */
+.opt.pre input { cursor: default; }
+
+/* inline-label */
+.il { font-size: 10px; font-weight: bold; color: #222; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px; display: block; }
+
+/* ── Divider ── */
+hr.dv { border: none; border-top: 1px solid #ddd; margin: 16px 0 4px; }
+
+/* ── Submit area ── */
+.sub-bar { text-align: center; margin-top: 22px; }
+.sub-btn {
+  background: #003865; color: #fff;
+  border: none; padding: 8px 32px;
+  font-size: 13px; font-weight: bold;
+  cursor: pointer; letter-spacing: 0.04em;
+  transition: background 0.15s;
+}
+.sub-btn:hover { background: #004f8f; }
+.sub-note { font-size: 10px; color: #888; margin-top: 5px; }
+
+/* ── Footer ── */
+#footer { text-align: center; font-size: 10px; color: #888; margin-top: 14px; padding-bottom: 10px; }
+
+/* ── Print ── */
+@media print {
+  body { background: #fff; }
+  #page { border: none; margin: 0; padding: 10px; max-width: 100%; }
+  .sub-bar { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div id="header">
+  <span id="header-diamond">&#9670;</span>
+  <div id="header-title">Ingalls Shipbuilding &nbsp;|&nbsp; Supplier Information Form</div>
+</div>
+
+<div id="page">
+
+  <!-- Legend -->
+  <div class="legend">
+    <strong style="font-size:11px">Key:</strong>
+    <span><span class="leg-swatch leg-pre"></span> Pre-filled from documents (read-only)</span>
+    <span><span class="leg-swatch leg-open"></span> Blank – please fill in</span>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SECTION 1 — SUPPLIER STATUS
+  ══════════════════════════════════════════════ -->
+  <h2 class="sh">Indicate whether you are a potential or current Ingalls Shipbuilding supplier</h2>
+  <div class="row">
+    <div class="f full">
+      <div class="rg">
+        <label class="opt pre"><input type="radio" name="supplier_status" checked disabled> Potential supplier</label>
+        <label class="opt"><input type="radio" name="supplier_status"> Current or former supplier</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="row" style="margin-top:8px">
+    <div class="f full">
+      <span class="il">How did you hear about the Ingalls Shipbuilding Socio-Economic Business Office?</span>
+      <div class="rg">
+        <label class="opt"><input type="radio" name="heard"> Conference or trade show</label>
+        <label class="opt"><input type="radio" name="heard"> Person</label>
+        <label class="opt"><input type="radio" name="heard"> Link from another web site</label>
+        <label class="opt"><input type="radio" name="heard"> Other</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SECTION 2 — CURRENT SUPPLIER (leave blank)
+  ══════════════════════════════════════════════ -->
+  <h2 class="sh">Current Supplier Information (leave blank if potential supplier)</h2>
+  <div class="row">
+    <div class="f">
+      <label class="fl">Supplier Number</label>
+      <input class="inp-pre" type="text" value="N/A — potential supplier" readonly>
+    </div>
+    <div class="f">
+      <label class="fl">Facility / Location</label>
+      <input class="inp" type="text" placeholder="Enter facility/location">
+    </div>
+    <div class="f">
+      <label class="fl">HII Programs</label>
+      <input class="inp" type="text" placeholder="Enter HII program(s)">
+    </div>
+  </div>
+  <div class="row">
+    <div class="f">
+      <label class="fl">HII Contact</label>
+      <input class="inp" type="text" placeholder="Enter HII contact name">
+    </div>
+    <div class="f">
+      <label class="fl">Location of HII Contact</label>
+      <input class="inp" type="text" placeholder="Enter HII contact location">
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SECTION 3 — COMPANY INFORMATION
+  ══════════════════════════════════════════════ -->
+  <h2 class="sh">Enter Company Information</h2>
+
+  <div class="row">
+    <div class="f w3">
+      <label class="fl">Company Name <span class="req">*</span></label>
+      <input class="inp-pre" type="text" value="Ocean Breeze AC, LLC" readonly>
+    </div>
+    <div class="f">
+      <label class="fl">Trade / DBA Name</label>
+      <input class="inp-pre" type="text" value="Ocean Breeze AC" readonly>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="f w3">
+      <label class="fl">Company Street Address <span class="req">*</span></label>
+      <input class="inp-pre" type="text" value="2700 SE Market Place, Building #2" readonly>
+    </div>
+    <div class="f">
+      <label class="fl">Mail Stop (if applicable)</label>
+      <input class="inp" type="text" placeholder="">
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="f w2">
+      <label class="fl">City <span class="req">*</span></label>
+      <input class="inp-pre" type="text" value="Stuart" readonly>
+    </div>
+    <div class="f">
+      <label class="fl">State <span class="req">*</span></label>
+      <input class="inp-pre" type="text" value="Florida" readonly>
+    </div>
+    <div class="f">
+      <label class="fl">Zip Code <span class="req">*</span></label>
+      <input class="inp-pre" type="text" value="34997" readonly>
+    </div>
+    <div class="f">
+      <label class="fl">Congressional District <span class="req">*</span></label>
+      <input class="inp-pre" type="text" value="21" readonly>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="f">
+      <label class="fl">Business Start Date <span class="req">*</span> <span style="text-transform:none;font-weight:normal">(mm-dd-yyyy)</span></label>
+      <input class="inp" type="text" placeholder="MM-DD-YYYY" value="">
+      <span class="note">Year established: 2021 — exact date needed</span>
+    </div>
+    <div class="f">
+      <label class="fl">Year Established</label>
+      <input class="inp-pre" type="text" value="2021" readonly>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SECTION 4 — COMPANY CONTACT
+  ══════════════════════════════════════════════ -->
+  <h2 class="sh">Identify Company Contact</h2>
+
+  <div class="row">
+    <div class="f w2">
+      <label class="fl">Name <span class="req">*</span></label>
+      <input class="inp-pre" type="text" value="Scott Tudor" readonly>
+    </div>
+    <div class="f">
+      <label class="fl">Title</label>
+      <input class="inp" type="text" placeholder="Enter title/position">
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="f">
+      <label class="fl">Phone Number <span class="req">*</span></label>
+      <input class="inp-pre" type="text" value="772-220-0038" readonly>
+    </div>
+    <div class="f">
+      <label class="fl">Fax Number</label>
+      <input class="inp" type="text" placeholder="">
+    </div>
+    <div class="f w2">
+      <label class="fl">Email <span class="req">*</span></label>
+      <input class="inp-pre" type="email" value="studor@oceanbreezeac.com" readonly>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="f w2">
+      <label class="fl">Web Site</label>
+      <input class="inp-pre" type="text" value="https://www.oceanbreezeac.com" readonly>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SECTION 5 — COMPANY DETAILS
+  ══════════════════════════════════════════════ -->
+  <h2 class="sh">Specify Company Details Below</h2>
+
+  <div class="row">
+    <div class="f">
+      <span class="il">Company Is: <span class="req">*</span></span>
+      <div class="rg col">
+        <label class="opt pre"><input type="radio" name="company_is" checked disabled> Independent</label>
+        <label class="opt"><input type="radio" name="company_is"> Division</label>
+        <label class="opt"><input type="radio" name="company_is"> Affiliate</label>
+        <label class="opt"><input type="radio" name="company_is"> Subsidiary</label>
+      </div>
+    </div>
+    <div class="f w2">
+      <label class="fl">Entity Structure <span class="req">*</span></label>
+      <input class="inp-pre" type="text" value="Partnership or Limited Liability Partnership" readonly>
+      <span class="note">Also listed as: Limited Liability Company (per SBA record)</span>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="f">
+      <span class="il">Type of Business: <span class="req">*</span></span>
+      <div class="cg col">
+        <label class="opt pre"><input type="checkbox" checked disabled> Manufacturer</label>
+        <label class="opt"><input type="checkbox"> Distributor</label>
+        <label class="opt"><input type="checkbox"> Service</label>
+        <label class="opt"><input type="checkbox"> Research and Development</label>
+        <label class="opt"><input type="checkbox"> Other</label>
+      </div>
+    </div>
+    <div class="f w2">
+      <label class="fl">Type of Business Description <span class="req">*</span></label>
+      <textarea class="inp-pre" readonly>Florida-based HVAC manufacturer specializing in custom chillers, marine HVAC systems, replacement components, and specialty cooling equipment for commercial, industrial, marine, and government-adjacent environments.</textarea>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="f">
+      <span class="il">Citizenship: <span class="req">*</span></span>
+      <div class="rg col">
+        <label class="opt pre"><input type="radio" name="citizenship" checked disabled> US Owned</label>
+        <label class="opt"><input type="radio" name="citizenship"> Foreign Owned</label>
+      </div>
+    </div>
+    <div class="f w2">
+      <label class="fl">Name of Principal Owner <span class="req">*</span></label>
+      <input class="inp" type="text" placeholder="Enter principal owner's full name">
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="f">
+      <label class="fl">Unique Entity ID (UEI) <span class="req">*</span></label>
+      <input class="inp-pre" type="text" value="NMTKYEJ6W6L8" readonly>
+    </div>
+    <div class="f">
+      <label class="fl">CAGE Code</label>
+      <input class="inp-pre" type="text" value="1WF65" readonly>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="f">
+      <label class="fl">Primary NAICS Code</label>
+      <input class="inp-pre" type="text" value="333415" readonly>
+      <span class="note">AC & Warm Air Heating Equipment and Commercial/Industrial Refrigeration Equipment Mfg.</span>
+    </div>
+    <div class="f w2">
+      <label class="fl">Secondary NAICS Codes (comma delimited, up to 10)</label>
+      <input class="inp-pre" type="text" value="238220, 336320" readonly>
+      <span class="note">238220 – Plumbing, Heating & AC Contractors &nbsp;|&nbsp; 336320 – Motor Vehicle Electrical & Electronic Equipment Mfg.</span>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="f">
+      <label class="fl">Average Number of Employees <span class="req">*</span></label>
+      <input class="inp" type="number" placeholder="e.g. 15" min="0">
+    </div>
+    <div class="f">
+      <label class="fl">Average Annual Gross Revenue</label>
+      <input class="inp" type="text" placeholder="e.g. $500,000">
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="f full">
+      <label class="fl">Commodities / Capabilities <span class="req">*</span></label>
+      <textarea class="inp-pre" style="min-height:80px" readonly>Custom chiller design and fabrication to client specifications; marine HVAC systems for vessels, yachts, and corrosive environments; HVAC equipment repair and replacement components (coils, compressors, brackets, specialty parts); cooling system modifications, retrofits, and specialty applications; startup coordination, testing support, and performance verification; in-house fabrication of replacement parts and specialty components when OEM parts are unavailable; equipment life-extension and downtime-reduction support; commercial, industrial and facility support services including equipment assessments, site surveys, retrofit planning, and coordination with prime contractors. PSC Codes: Y1NB, Z2BC, Z2NB, 4120.</textarea>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SECTION 6 — GOVERNMENT AGENCY CUSTOMERS
+  ══════════════════════════════════════════════ -->
+  <h2 class="sh">Government Agency Customers</h2>
+  <div class="row">
+    <div class="f full">
+      <div class="cg" style="gap:4px 14px">
+        <label class="opt"><input type="checkbox"> CIA</label>
+        <label class="opt"><input type="checkbox"> USDA</label>
+        <label class="opt"><input type="checkbox"> DOC</label>
+        <label class="opt"><input type="checkbox"> DOD</label>
+        <label class="opt"><input type="checkbox"> DOE</label>
+        <label class="opt"><input type="checkbox"> DHS</label>
+        <label class="opt"><input type="checkbox"> DOI</label>
+        <label class="opt"><input type="checkbox"> DOJ</label>
+        <label class="opt"><input type="checkbox"> DOS</label>
+        <label class="opt"><input type="checkbox"> DOT</label>
+        <label class="opt"><input type="checkbox"> DOTR</label>
+        <label class="opt"><input type="checkbox"> DVA</label>
+        <label class="opt"><input type="checkbox"> GSA</label>
+        <label class="opt"><input type="checkbox"> DHHS</label>
+        <label class="opt"><input type="checkbox"> NASA</label>
+        <label class="opt"><input type="checkbox"> USPS</label>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="f full">
+      <label class="fl">Other Government Agency Customers</label>
+      <input class="inp" type="text" placeholder="List any other government agency customers">
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SECTION 7 — SBIR / STTR
+  ══════════════════════════════════════════════ -->
+  <h2 class="sh">Small Business Innovation Research (SBIR) / Technology Transfer (STTR)</h2>
+  <div class="row">
+    <div class="f">
+      <span class="il">SBIR (DoD):</span>
+      <div class="rg">
+        <label class="opt"><input type="radio" name="sbir"> Phase I</label>
+        <label class="opt"><input type="radio" name="sbir"> Phase II</label>
+        <label class="opt"><input type="radio" name="sbir"> Phase III</label>
+        <label class="opt"><input type="radio" name="sbir"> N/A</label>
+      </div>
+    </div>
+    <div class="f">
+      <span class="il">STTR (NASA):</span>
+      <div class="rg">
+        <label class="opt"><input type="radio" name="sttr"> Phase I</label>
+        <label class="opt"><input type="radio" name="sttr"> Phase II</label>
+        <label class="opt"><input type="radio" name="sttr"> Phase III</label>
+        <label class="opt"><input type="radio" name="sttr"> N/A</label>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="f full">
+      <label class="fl">Other Customers</label>
+      <input class="inp" type="text" placeholder="List other notable customers">
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SECTION 8 — SYSTEMS, CERTIFICATIONS & SECURITY
+  ══════════════════════════════════════════════ -->
+  <h2 class="sh">Systems, Certifications &amp; Security</h2>
+
+  <div class="row" style="align-items:flex-start">
+    <div class="f">
+      <span class="il">Level of Government Security:</span>
+      <div class="rg col">
+        <label class="opt"><input type="radio" name="security"> None</label>
+        <label class="opt"><input type="radio" name="security"> Secret</label>
+        <label class="opt"><input type="radio" name="security"> Top Secret</label>
+      </div>
+    </div>
+    <div class="f">
+      <span class="il">Approved Accounting System (U.S. Gov't Approved) <span class="req">*</span></span>
+      <div class="rg">
+        <label class="opt"><input type="radio" name="acct_sys"> Yes</label>
+        <label class="opt"><input type="radio" name="acct_sys"> No</label>
+      </div>
+    </div>
+    <div class="f">
+      <span class="il">EVMS (Earned Value Management System) <span class="req">*</span></span>
+      <div class="rg">
+        <label class="opt"><input type="radio" name="evms"> Yes</label>
+        <label class="opt"><input type="radio" name="evms"> No</label>
+      </div>
+    </div>
+    <div class="f">
+      <span class="il">EFT (Electronic Funds Transfer) <span class="req">*</span></span>
+      <div class="rg">
+        <label class="opt"><input type="radio" name="eft"> Yes</label>
+        <label class="opt"><input type="radio" name="eft"> No</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="f full">
+      <span class="il">Quality System Certifications or Currently Being Implemented: <span class="req">*</span></span>
+      <div class="cg" style="gap:4px 16px; margin-top:4px">
+        <label class="opt"><input type="checkbox" name="qsc" value="none"> None</label>
+        <label class="opt"><input type="checkbox" name="qsc" value="as9100"> AS 9100:2000</label>
+        <label class="opt"><input type="checkbox" name="qsc" value="iso9002"> ISO 9002:1994</label>
+        <label class="opt"><input type="checkbox" name="qsc" value="iso9001_1994"> ISO 9001:1994</label>
+        <label class="opt"><input type="checkbox" name="qsc" value="iso9001_2000"> ISO 9001:2000</label>
+        <label class="opt"><input type="checkbox" name="qsc" value="iso9001_2008"> ISO 9001:2008</label>
+        <label class="opt"><input type="checkbox" name="qsc" value="milq"> Mil-Q-9858A</label>
+        <label class="opt"><input type="checkbox" name="qsc" value="mili"> Mil-I-45208A</label>
+        <label class="opt"><input type="checkbox" name="qsc" value="bcp"> Best Commercial Practices (BCP)</label>
+        <label class="opt"><input type="checkbox" name="qsc" value="cmmi"> CMMI</label>
+        <label class="opt"><input type="checkbox" name="qsc" value="other"> Other</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SECTION 9 — BUSINESS CLASSIFICATION
+  ══════════════════════════════════════════════ -->
+  <h2 class="sh">Specify Business Classification (check all that apply)</h2>
+  <div class="row">
+    <div class="f full">
+      <div class="cg" style="gap:5px 18px">
+        <label class="opt"><input type="checkbox"> Large Business</label>
+        <label class="opt pre"><input type="checkbox" checked disabled> Small Business (FAR 52-219-8)</label>
+        <label class="opt"><input type="checkbox"> SBA-Certified Small Disadvantaged Business (FAR 52-219-8)</label>
+        <label class="opt pre"><input type="checkbox" checked disabled> Self-Certified Small Disadvantaged Business</label>
+        <label class="opt"><input type="checkbox"> SBA Certified 8(a) Program</label>
+        <label class="opt"><input type="checkbox"> Women-Owned Small Business (FAR 52-219-8)</label>
+        <label class="opt"><input type="checkbox"> Economically Disadvantaged Women-Owned Small Business</label>
+        <label class="opt"><input type="checkbox"> Historically Black College or University</label>
+        <label class="opt"><input type="checkbox"> Minority Institution</label>
+        <label class="opt"><input type="checkbox"> SBA-Certified HUBZone (FAR 52-219-8)</label>
+        <label class="opt"><input type="checkbox"> Indian Tribe (FAR 52.226-1)</label>
+        <label class="opt"><input type="checkbox"> Alaska Native Corporation (FAR 52.226.1)</label>
+        <label class="opt"><input type="checkbox"> Native Hawaiian Organization and/or publicly owned Company</label>
+        <label class="opt"><input type="checkbox"> Veteran-Owned Small Business (FAR 52-219-8)</label>
+        <label class="opt"><input type="checkbox"> Service-Disabled Veteran-Owned Small Business (FAR 52-219-8)</label>
+        <label class="opt"><input type="checkbox"> Ability One (FAR 8.7)</label>
+        <label class="opt"><input type="checkbox"> Government Agency</label>
+        <label class="opt"><input type="checkbox"> Foreign Business (located in U.S.)</label>
+        <label class="opt"><input type="checkbox"> Foreign Business (located outside the U.S.)</label>
+        <label class="opt"><input type="checkbox"> Huntington Ingalls Industries Division or Subsidiary</label>
+      </div>
+      <span class="note" style="margin-top:6px;display:block">Pre-checked: Small Business + Self-Certified Small Disadvantaged Business (Hispanic American-owned, per SBA record). No active SBA certifications on file.</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SECTION 10 — CERTIFICATION
+  ══════════════════════════════════════════════ -->
+  <h2 class="sh">Certification</h2>
+
+  <div class="row">
+    <div class="f w2">
+      <label class="fl">Name of Certifying Official <span class="req">*</span></label>
+      <input class="inp" type="text" placeholder="Enter full name of certifying official">
+    </div>
+    <div class="f">
+      <span class="il">Registered in SAM <span class="req">*</span></span>
+      <div class="rg">
+        <label class="opt pre"><input type="radio" name="sam" checked disabled> Yes</label>
+        <label class="opt"><input type="radio" name="sam"> No</label>
+      </div>
+      <span class="note">Active SAM.gov registration confirmed</span>
+    </div>
+    <div class="f">
+      <span class="il">Registered in Dynamic Small Business Search <span class="req">*</span></span>
+      <div class="rg">
+        <label class="opt"><input type="radio" name="dsbs"> Yes</label>
+        <label class="opt"><input type="radio" name="dsbs"> No</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="f full">
+      <label class="fl">Awards and Recognitions</label>
+      <input class="inp" type="text" placeholder="List any relevant awards or recognitions">
+    </div>
+  </div>
+
+  <hr class="dv">
+
+  <!-- Certification statement -->
+  <p style="font-size:10px;color:#444;line-height:1.55;margin-top:10px;border:1px solid #ddd;padding:8px;background:#fafafa">
+    <strong>Certification Statement:</strong> The undernamed certifies that the above named company maintains a business classification as indicated above and that such classification is in accordance with all regulatory requirements related thereto. Further, it is understood and agreed that misrepresentation of the business classification is subject to penalties as prescribed in FAR 52.219-1.
+  </p>
+
+  <div class="sub-bar">
+    <button class="sub-btn" onclick="handleSubmit()">Submit Form</button>
+    <div class="sub-note">Due to the volume of Potential Supplier applications, please allow 60 days for information review from SEBP.</div>
+  </div>
+
+</div>
+
+<div id="footer">Copyright &copy; Ingalls Shipbuilding 2016 &nbsp;|&nbsp; Pre-filled for Ocean Breeze AC, LLC &nbsp;|&nbsp; Blank fields are editable</div>
+
+<script>
+function handleSubmit() {
+  // Basic required-field check
+  var required = [
+    { name: 'supplier_status', type: 'radio', label: 'Supplier Status' },
+    { name: 'company_is',      type: 'radio', label: 'Company Is' },
+  ];
+  // Text inputs with placeholder-based validation
+  var blanks = [];
+  document.querySelectorAll('.inp[required], .inp:not([readonly])').forEach(function(el) {
+    if (el.hasAttribute('data-required') && !el.value.trim()) {
+      blanks.push(el.placeholder || el.name || 'a required field');
+    }
+  });
+
+  // Check certifying official
+  var certName = document.querySelector('input[placeholder*="certifying official"]');
+  if (certName && !certName.value.trim()) {
+    blanks.push('Name of Certifying Official');
+  }
+  var startDate = document.querySelector('input[placeholder="MM-DD-YYYY"]');
+  if (startDate && !startDate.value.trim()) {
+    blanks.push('Business Start Date');
+  }
+  var employees = document.querySelector('input[type="number"]');
+  if (employees && !employees.value.trim()) {
+    blanks.push('Average Number of Employees');
+  }
+
+  if (blanks.length > 0) {
+    alert('Please complete the following required field(s) before submitting:\n\n• ' + blanks.join('\n• '));
+    return;
+  }
+  alert('Form submitted successfully!\n\nThank you. Due to the volume of Potential Supplier applications, please allow 60 days for information review from SEBP.\n\nFor questions, contact: SEBP@hii-ingalls.com');
+}
+</script>
+
+</body>
+</html>
